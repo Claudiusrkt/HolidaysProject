@@ -1,9 +1,68 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
+
+import { useEffect, useRef } from 'react';
 import './App.scss'
 
 function App() {
+const me = useRef<SVGCircleElement | null>(null);
+  useEffect(()=>{
+      if(me.current){
+        console.log("Je suis:",me.current);
+        // me.current.style.fill="green";
+      }
+  },[]);
+
+  function left(){
+  // console.log("gauche");
+    if(me.current){
+      const cx = parseFloat(me.current.getAttribute("cx") || "0");
+      if(cx==-115){
+      me.current.setAttribute("cx", String(cx));
+      }else if(cx>-115){
+      me.current.setAttribute("cx", String(cx - 5));
+      }
+      console.log("cx:",cx)
+  }
+}
+
+function right(){
+  // console.log("droite");
+  if(me.current){
+      const cx = parseFloat(me.current.getAttribute("cx") || "0");
+      if(cx==215){
+        me.current.setAttribute("cx", String(cx));
+      }else if(cx<215){
+      me.current.setAttribute("cx", String(cx + 5));
+      }
+      console.log("cx:",cx)
+  }
+}
+
+function up(){
+//   console.log("haut");
+  if(me.current){
+      const cy = parseFloat(me.current.getAttribute("cy") || "0");
+      if(cy==5){
+        me.current.setAttribute("cy", String(cy));
+      }else if(cy>5){
+        me.current.setAttribute("cy", String(cy - 5));
+      }
+        console.log("cx:",cy)
+    }
+}
+
+function down(){
+  // console.log("bas");
+  if(me.current){
+      const cy = parseFloat(me.current.getAttribute("cy") || "0");
+      if(cy==95){
+        me.current.setAttribute("cy", String(cy));
+      }else if(cy<95){
+        me.current.setAttribute("cy", String(cy + 5));
+      }
+      console.log("cx:",cy)
+  }
+}
+
   return (
     <>
     <div>
@@ -13,6 +72,11 @@ function App() {
       <div className="position-absolute border" id="gameBlock">
         <div id="info">
           Essayer d'eviter les obstacles
+        </div>
+        <div id="gameField">
+          <svg id="me" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" >
+            <circle cx="50" ref={me} cy="50" r="5" stroke="white" strokeWidth="1" fill="red" />
+          </svg>
         </div>
         <div id="btns" className="position-absolute bottom-0 start-50 translate-middle-x">
           <div>
@@ -33,25 +97,4 @@ function App() {
     </>
   )
 }
-
-function left(){
-  // alert("gauche");
-  console.log("gauche")
-}
-
-function right(){
-  // alert("droite");
-  console.log("droite");
-}
-
-function up(){
-  // alert("haut");
-  console.log("haut");
-}
-
-function down(){
-  // alert("bas");
-  console.log("bas");
-}
-
 export default App

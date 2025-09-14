@@ -19,6 +19,22 @@
     width: 80%;
 }
 
+#gameField{
+  background-color: rgb(213, 223, 220);
+  height: 70%;
+  margin-left: 20%;
+  margin-top: 2%;
+  width: 60%;
+  position: relative;
+  overflow: hidden; 
+}
+
+#gameField svg {
+  width: 100%;
+  height: 100%; 
+  display: block; 
+}
+
 #info{
     text-align: center;
 }
@@ -36,6 +52,17 @@
     width: 20%;
     height: 20%;
     margin-bottom: 5%;
+    
+  }
+  
+  #gameField{
+    background-color: rgb(213, 223, 220);
+    height: 60%;
+    margin-left: 20%;
+    margin-top: 2%;
+    width: 60%;
+    position: relative;
+    overflow: hidden; 
   }
 }
 
@@ -45,5 +72,15 @@
     height: 25%;
     margin-bottom: 5%;
   }
+
+  #gameField{
+  background-color: rgb(213, 223, 220);
+  height: 58%;
+  margin-left: 20%;
+  margin-top: 2%;
+  width: 60%;
+  position: relative;
+  overflow: hidden; 
+}
 }
 
