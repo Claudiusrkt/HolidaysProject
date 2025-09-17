@@ -11,33 +11,33 @@ const me = useRef<SVGCircleElement | null>(null);
       }
   },[]);
 
-  function left(){
+const left = () =>{
   // console.log("gauche");
     if(me.current){
       const cx = parseFloat(me.current.getAttribute("cx") || "0");
-      if(cx==-115){
+      if(cx==-35){
       me.current.setAttribute("cx", String(cx));
-      }else if(cx>-115){
+      }else if(cx>-35){
       me.current.setAttribute("cx", String(cx - 5));
       }
       console.log("cx:",cx)
   }
 }
 
-function right(){
+const right = () =>{
   // console.log("droite");
   if(me.current){
       const cx = parseFloat(me.current.getAttribute("cx") || "0");
-      if(cx==215){
+      if(cx==135){
         me.current.setAttribute("cx", String(cx));
-      }else if(cx<215){
+      }else if(cx<135){
       me.current.setAttribute("cx", String(cx + 5));
       }
       console.log("cx:",cx)
   }
 }
 
-function up(){
+const up = () =>{
 //   console.log("haut");
   if(me.current){
       const cy = parseFloat(me.current.getAttribute("cy") || "0");
@@ -50,7 +50,7 @@ function up(){
     }
 }
 
-function down(){
+const down = () =>{
   // console.log("bas");
   if(me.current){
       const cy = parseFloat(me.current.getAttribute("cy") || "0");
@@ -80,16 +80,16 @@ function down(){
         </div>
         <div id="btns" className="position-absolute bottom-0 start-50 translate-middle-x">
           <div>
-            <button className="position-absolute top-0 start-50 translate-middle-x" onClick={up}><i className="bi bi-arrow-up"></i></button>
+            <button className="position-absolute top-0 start-50 translate-middle-x" onMouseDown={up}><i className="bi bi-arrow-up"></i></button>
           </div>
           <div>
-            <button className="position-absolute top-50 end-0 translate-middle-y" onClick={right}><i className="bi bi-arrow-right"></i></button>
+            <button className="position-absolute top-50 end-0 translate-middle-y" onMouseDown={right}><i className="bi bi-arrow-right"></i></button>
           </div>
           <div>
-            <button className="position-absolute top-50 start-0 translate-middle-y" onClick={left}><i className="bi bi-arrow-left"></i></button>
+            <button className="position-absolute top-50 start-0 translate-middle-y" onMouseDown={left}><i className="bi bi-arrow-left"></i></button>
           </div>
           <div>
-            <button className="position-absolute bottom-0 start-50 translate-middle-x" onClick={down}><i className="bi bi-arrow-down"></i></button>
+            <button className="position-absolute bottom-0 start-50 translate-middle-x" onMouseDown={down}><i className="bi bi-arrow-down"></i></button>
           </div>
         </div>
       </div>
